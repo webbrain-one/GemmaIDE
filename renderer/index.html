@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://localhost:11434;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GemmaIDE</title>
+    <link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/index.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="toolbar">
+        <div class="toolbar-title">GemmaIDE</div>
+        <div class="toolbar-actions">
+          <button id="open-btn" class="toolbar-btn">Open</button>
+          <button id="new-btn" class="toolbar-btn">New</button>
+          <button id="save-btn" class="toolbar-btn">Save</button>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <aside class="activity-bar">
+          <button class="activity-btn active" title="Explorer">📁</button>
+          <button class="activity-btn" title="Search">🔎</button>
+          <button class="activity-btn" title="Extensions">🧩</button>
+          <button class="activity-btn" title="Gemma">✨</button>
+        </aside>
+
+        <div id="split-left" class="vertical-divider resize-handle"></div>
+
+        <aside class="explorer-panel">
+          <div class="explorer-header">
+            <span class="panel-title">Explorer</span>
+            <div class="explorer-actions">
+              <button id="open-folder-btn" class="toolbar-btn small">Open Folder</button>
+              <button id="refresh-tree-btn" class="toolbar-btn small">Refresh</button>
+            </div>
+          </div>
+          <div id="workspace-label" class="workspace-label">No folder selected</div>
+          <div id="file-tree" class="file-tree"></div>
+
+          <div class="gemma-work-header">
+            <span class="panel-title">Gemma Work</span>
+          </div>
+          <div id="gemma-work-list" class="gemma-work-list">
+            <div class="work-item muted">Your recent prompts will appear here.</div>
+          </div>
+        </aside>
+
+        <div id="split-right" class="vertical-divider resize-handle"></div>
+
+        <section class="editor-panel">
+          <div id="editor-tabs" class="editor-tabs"></div>
+          <div id="editor-root" class="editor-root"></div>
+          <div class="editor-statusbar">
+            <span>File:</span>
+            <span id="current-file-label">untitled.js</span>
+          </div>
+        </section>
+
+        <div class="vertical-divider"></div>
+
+        <aside class="chat-panel">
+          <div class="chat-header">
+            <div class="chat-title-wrap">
+              <h2 class="chat-title">Gemma 4 — Local AI</h2>
+              <div id="ollama-status" class="status-indicator offline" title="Ollama unavailable">
+                <span class="status-dot">●</span>
+                <span class="status-text">Offline</span>
+              </div>
+            </div>
+            <button id="clear-chat-btn" class="clear-chat-btn">Clear Chat</button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages"></div>
+
+          <label class="context-toggle">
+            <input id="include-editor-toggle" type="checkbox" checked />
+            <span>Include Editor Code</span>
+          </label>
+
+          <div class="chat-input-row">
+            <textarea
+              id="chat-input"
+              rows="3"
+              placeholder="Ask Gemma 4 about your code..."
+            ></textarea>
+            <button id="send-btn" class="send-btn">Send</button>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./editor.js"></script>
+    <script type="module" src="./explorer.js"></script>
+    <script type="module" src="./chat.js"></script>
+    <script type="module" src="./splitter.js"></script>
+  </body>
+</html>
