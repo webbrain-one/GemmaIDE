@@ -1,3 +1,5 @@
+
+
 # GemmaIDE
 
 GemmaIDE is an open-source, offline-first desktop IDE built with Electron. It includes a local CodeMirror editor and a built-in AI assistant powered by Gemma 4 through a locally running Ollama instance.
@@ -35,6 +37,11 @@ GemmaIDE is an open-source, offline-first desktop IDE built with Electron. It in
 ```bash
 npm install
 npm start
+```
+
+For debugging with inspect flags and DevTools:
+```bash
+npm run dev
 ```
 
 ## Ollama Local Setup (Offline)
